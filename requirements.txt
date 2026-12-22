@@ -1,0 +1,11 @@
+pandas
+numpy
+scikit-learn
+pymongo
+python-dotenv
+PyYAML
+boto3
+fastapi
+uvicorn
+python-multipart
+-e .
