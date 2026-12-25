@@ -53,11 +53,11 @@ class ModelTrainerConfig:
 @dataclass
 class ModelEvaluationConfig:
     changed_threshold_score: float = MODEL_EVALUATION_CHANGED_THRESHOLD_SCORE
-    bucket_name: str = MODEL_BUCKET_NAME
-    s3_model_key_path: str = MODEL_FILE_NAME
+    hf_repo_id: str = HF_REPO_ID
+    hf_model_filename: str = HF_MODEL_FILENAME
 
 
 @dataclass
 class ModelPusherConfig:
-    bucket_name: str = MODEL_BUCKET_NAME
-    s3_model_key_path: str = MODEL_FILE_NAME
+    hf_repo_id: str = HF_REPO_ID
+    hf_model_filename: str = HF_MODEL_FILENAME

@@ -46,3 +46,17 @@ class ModelEvaluationArtifact:
 class ModelPusherArtifact:
     bucket_name: str
     s3_model_path: str
+
+
+@dataclass
+class ModelEvaluationArtifact:
+    is_model_accepted: bool
+    changed_accuracy: float
+    hf_model_path: str
+    trained_model_path: str
+
+
+@dataclass
+class ModelPusherArtifact:
+    hf_repo_id: str
+    hf_model_filename: str
