@@ -42,3 +42,4 @@ Model Evaluation & Hugging Face Pusher Constants
 MODEL_EVALUATION_CHANGED_THRESHOLD_SCORE: float = 0.02
 HF_REPO_ID: str = "pratibha-mlops/vehicle-insurance-model"  # <-- Your exact HF repo
 HF_MODEL_FILENAME: str = "model.pkl"
+TARGET_COLUMN = "Response"
