@@ -35,3 +35,10 @@ MODEL_TRAINER_EXPECTED_SCORE: float = 0.6
 MODEL_EVALUATION_CHANGED_THRESHOLD_SCORE: float = 0.02
 MODEL_BUCKET_NAME: str = "vehicle-insurance-model-pratibha"
 MODEL_PUSHER_S3_KEY: str = "model-registry"
+
+"""
+Model Evaluation & Hugging Face Pusher Constants
+"""
+MODEL_EVALUATION_CHANGED_THRESHOLD_SCORE: float = 0.02
+HF_REPO_ID: str = "pratibha-mlops/vehicle-insurance-model"  # <-- Your exact HF repo
+HF_MODEL_FILENAME: str = "model.pkl"

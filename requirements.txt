@@ -5,9 +5,9 @@ pymongo
 certifi
 python-dotenv
 PyYAML
-boto3
+dill
+huggingface_hub
 fastapi
 uvicorn
 python-multipart
-dill
 -e .
