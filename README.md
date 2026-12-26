@@ -2,8 +2,8 @@
 
 An automated machine learning and MLOps pipeline that predicts customer interest in vehicle insurance (`Response = 1` vs. `0`).
 
-- **Live Web App:** [https://onrender.com](https://onrender.com)
-- **Model Registry:** [pratibha-mlops/vehicle-insurance-model](https://huggingface.co)
+- **Live Web App:** [https://onrender.com](https://vehicle-insurance-mlops-uzp8.onrender.com)
+- **Model Registry:** [pratibha-mlops/vehicle-insurance-model](https://huggingface.co/pratibha-mlops/vehicle-insurance-model/tree/main)
 
 ## System Architecture
 
