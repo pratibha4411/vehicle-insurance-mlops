@@ -3,170 +3,302 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Vehicle Insurance Cross-Sell Prediction</title>
+    <title>AutoShield AI • Vehicle Insurance Cross-Sell Predictor</title>
+    <link href="https://googleapis.com" rel="stylesheet">
     <style>
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: #f4f7f6;
-            color: #333;
+        :root {
+            --bg-gradient: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #0f172a 100%);
+            --card-bg: rgba(30, 41, 59, 0.75);
+            --card-border: rgba(148, 163, 184, 0.18);
+            --input-bg: rgba(15, 23, 42, 0.7);
+            --input-border: rgba(148, 163, 184, 0.25);
+            --accent: #38bdf8;
+            --accent-hover: #0284c7;
+            --secondary: #10b981;
+            --secondary-hover: #059669;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+        }
+
+        * {
+            box-sizing: border-box;
             margin: 0;
-            padding: 20px;
+            padding: 0;
         }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-gradient);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 30px 16px;
+        }
+
         .container {
-            max-width: 600px;
-            margin: 20px auto;
-            background: #ffffff;
-            padding: 30px;
-            border-radius: 10px;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 780px;
+            background: var(--card-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--card-border);
+            border-radius: 20px;
+            padding: 36px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6);
         }
-        h1 {
+
+        .header {
             text-align: center;
-            color: #2c3e50;
-            margin-bottom: 25px;
-            font-size: 24px;
+            margin-bottom: 30px;
         }
-        .form-group {
-            margin-bottom: 15px;
-        }
-        label {
-            display: block;
-            margin-bottom: 6px;
+
+        .badge {
+            display: inline-block;
+            background: rgba(56, 189, 248, 0.15);
+            color: var(--accent);
+            border: 1px solid rgba(56, 189, 248, 0.3);
+            padding: 5px 14px;
+            border-radius: 999px;
+            font-size: 12px;
             font-weight: 600;
+            letter-spacing: 0.6px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        h1 {
+            font-size: 28px;
+            font-weight: 700;
+            background: linear-gradient(to right, #ffffff, #38bdf8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: var(--text-muted);
             font-size: 14px;
         }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px 22px;
+        }
+
+        @media (max-width: 640px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+            .container {
+                padding: 24px 18px;
+            }
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        label {
+            font-size: 13px;
+            font-weight: 500;
+            color: #cbd5e1;
+            margin-bottom: 7px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
         input, select {
             width: 100%;
-            padding: 10px;
-            border: 1px solid #ccc;
-            border-radius: 6px;
+            padding: 12px 14px;
+            background: var(--input-bg);
+            border: 1px solid var(--input-border);
+            border-radius: 10px;
+            color: var(--text-main);
+            font-family: 'Inter', sans-serif;
             font-size: 14px;
-            box-sizing: border-box;
+            transition: all 0.2s ease;
         }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2);
+            background: rgba(15, 23, 42, 0.95);
+        }
+
+        select option {
+            background: #0f172a;
+            color: #f8fafc;
+        }
+
         .btn-group {
             display: flex;
-            gap: 10px;
-            margin-top: 20px;
+            gap: 14px;
+            margin-top: 28px;
         }
+
+        @media (max-width: 500px) {
+            .btn-group {
+                flex-direction: column;
+            }
+        }
+
         button, .train-btn {
             flex: 1;
-            padding: 12px;
+            padding: 14px 20px;
             border: none;
-            border-radius: 6px;
-            font-size: 16px;
+            border-radius: 12px;
+            font-family: 'Inter', sans-serif;
+            font-size: 15px;
             font-weight: 600;
             cursor: pointer;
             text-align: center;
             text-decoration: none;
+            transition: transform 0.15s ease, box-shadow 0.2s ease, background 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
         }
+
         button {
-            background-color: #2980b9;
-            color: white;
+            background: linear-gradient(135deg, #0284c7, #38bdf8);
+            color: #0f172a;
+            box-shadow: 0 8px 20px -6px rgba(56, 189, 248, 0.55);
         }
+
         button:hover {
-            background-color: #21618c;
+            transform: translateY(-2px);
+            box-shadow: 0 12px 24px -6px rgba(56, 189, 248, 0.75);
         }
+
         .train-btn {
-            background-color: #27ae60;
-            color: white;
+            background: rgba(16, 185, 129, 0.15);
+            color: #34d399;
+            border: 1px solid rgba(16, 185, 129, 0.35);
         }
+
         .train-btn:hover {
-            background-color: #1e8449;
+            background: rgba(16, 185, 129, 0.25);
+            transform: translateY(-2px);
         }
-        .result-box {
-            margin-top: 25px;
-            padding: 15px;
-            border-radius: 6px;
-            background-color: #eafaf1;
-            border-left: 5px solid #27ae60;
+
+        .result-card {
+            margin-top: 28px;
+            padding: 20px;
+            border-radius: 14px;
             text-align: center;
-            font-size: 18px;
-            font-weight: bold;
-            color: #1e8449;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .result-positive {
+            background: rgba(16, 185, 129, 0.15);
+            border: 1px solid rgba(16, 185, 129, 0.4);
+            color: #6ee7b7;
+        }
+
+        .result-negative {
+            background: rgba(245, 158, 11, 0.15);
+            border: 1px solid rgba(245, 158, 11, 0.4);
+            color: #fcd34d;
+        }
+
+        .result-label {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            opacity: 0.85;
+            margin-bottom: 6px;
+        }
+
+        .result-value {
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        .footer-note {
+            text-align: center;
+            margin-top: 22px;
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
         }
     </style>
 </head>
 <body>
     <div class="container">
-        <h1>Vehicle Insurance Cross-Sell Predictor</h1>
-        <form action="/" method="post">
-            <div class="form-group">
-                <label for="Gender">Gender</label>
-                <select id="Gender" name="Gender" required>
-                    <option value="Male">Male</option>
-                    <option value="Female">Female</option>
-                </select>
-            </div>
-
-            <div class="form-group">
-                <label for="Age">Age (Years)</label>
-                <input type="number" id="Age" name="Age" min="18" max="100" value="35" required>
-            </div>
-
-            <div class="form-group">
-                <label for="Driving_License">Has Driving License?</label>
-                <select id="Driving_License" name="Driving_License" required>
-                    <option value="1">Yes (1)</option>
-                    <option value="0">No (0)</option>
-                </select>
-            </div>
-
-            <div class="form-group">
-                <label for="Region_Code">Region Code</label>
-                <input type="number" step="any" id="Region_Code" name="Region_Code" value="28.0" required>
-            </div>
-
-            <div class="form-group">
-                <label for="Previously_Insured">Previously Insured?</label>
-                <select id="Previously_Insured" name="Previously_Insured" required>
-                    <option value="0">No (0)</option>
-                    <option value="1">Yes (1)</option>
-                </select>
-            </div>
-
-            <div class="form-group">
-                <label for="Vehicle_Age">Vehicle Age</label>
-                <select id="Vehicle_Age" name="Vehicle_Age" required>
-                    <option value="< 1 Year">&lt; 1 Year</option>
-                    <option value="1-2 Year">1-2 Year</option>
-                    <option value="> 2 Years">&gt; 2 Years</option>
-                </select>
-            </div>
-
-            <div class="form-group">
-                <label for="Vehicle_Damage">Previous Vehicle Damage?</label>
-                <select id="Vehicle_Damage" name="Vehicle_Damage" required>
-                    <option value="Yes">Yes</option>
-                    <option value="No">No</option>
-                </select>
-            </div>
-
-            <div class="form-group">
-                <label for="Annual_Premium">Annual Premium</label>
-                <input type="number" step="any" id="Annual_Premium" name="Annual_Premium" value="30000" required>
-            </div>
-
-            <div class="form-group">
-                <label for="Policy_Sales_Channel">Policy Sales Channel</label>
-                <input type="number" step="any" id="Policy_Sales_Channel" name="Policy_Sales_Channel" value="26.0" required>
-            </div>
-
-            <div class="form-group">
-                <label for="Vintage">Vintage (Days with Company)</label>
-                <input type="number" id="Vintage" name="Vintage" min="1" max="365" value="150" required>
-            </div>
-
-            <div class="btn-group">
-                <button type="submit">Predict Interest</button>
-                <a href="/train" class="train-btn">Retrain Model</a>
-            </div>
-        </form>
-
-        {% if context %}
-        <div class="result-box">
-            Prediction Result: {{ context }}
+        <div class="header">
+            <span class="badge">End-to-End MLOps • Random Forest</span>
+            <h1>Vehicle Insurance Cross-Sell AI</h1>
+            <p class="subtitle">Enter customer &amp; vehicle profile details to predict cross-sell policy interest</p>
         </div>
-        {% endif %}
-    </div>
-</body>
-</html>
+
+        <form action="/" method="post" onsubmit="document.getElementById('submitBtn').innerText='⏳ Analyzing Profile...';">
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="Gender">👤 Gender</label>
+                    <select id="Gender" name="Gender" required>
+                        <option value="Male">Male</option>
+                        <option value="Female">Female</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="Age">🎂 Customer Age (Years)</label>
+                    <input type="number" id="Age" name="Age" min="18" max="100" value="35" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="Driving_License">🪪 Driving License</label>
+                    <select id="Driving_License" name="Driving_License" required>
+                        <option value="1">Yes — Valid License (1)</option>
+                        <option value="0">No License (0)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="Region_Code">📍 Region Code</label>
+                    <input type="number" step="any" id="Region_Code" name="Region_Code" value="28.0" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="Previously_Insured">🛡️ Previously Insured?</label>
+                    <select id="Previously_Insured" name="Previously_Insured" required>
+                        <option value="0">No — Uninsured (0)</option>
+                        <option value="1">Yes — Insured (1)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="Vehicle_Age">🚗 Vehicle Age</label>
+                    <select id="Vehicle_Age" name="Vehicle_Age" required>
+                        <option value="< 1 Year">&lt; 1 Year</option>
+                        <option value="1-2 Year">1-2 Year</option>
+                        <option value="> 2 Years">&gt; 2 Years</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="Vehicle_Damage">💥 Past Vehicle Damage?</label>
+                    <select id="Vehicle_Damage" name="Vehicle_Damage" required>
+                        <option value="Yes">Yes — Damaged Before</option>
+                        <option value="No">No — Clean History</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="Annual_Premium">💰 Annual Premium</label>
+                    <input type="number" step="any" id="Annual_Premium" name="Annual_Premium" value="30000" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="Policy_Sales_Channel">📢 Policy Sales Channel</label>
