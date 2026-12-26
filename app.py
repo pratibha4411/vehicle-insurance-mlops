@@ -50,7 +50,9 @@ class DataForm:
 @app.get("/", tags=["authentication"])
 async def index(request: Request):
     return templates.TemplateResponse(
-        "vehicledata.html", {"request": request, "context": None}
+        request=request,
+        name="vehicledata.html",
+        context={"context": None},
     )
 
 @app.get("/train")
@@ -92,8 +94,9 @@ async def predictRouteClient(request: Request):
         )
 
         return templates.TemplateResponse(
-            "vehicledata.html",
-            {"request": request, "context": status},
+            request=request,
+            name="vehicledata.html",
+            context={"context": status},
         )
     except Exception as e:
         return {"status": False, "error": f"{e}"}
