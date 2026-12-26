@@ -303,3 +303,20 @@
 
             <div class="btn-group">
                 <button type="submit" id="submitBtn">Predict Insurance Interest</button>
+                <a href="/train" class="train-btn">Retrain Model</a>
+            </div>
+        </form>
+
+        {% if context %}
+        <div class="result-card {{ 'result-positive' if 'Response = 1' in context else 'result-negative' }}">
+            <div class="result-label">Model Prediction</div>
+            <div class="result-value">{{ context }}</div>
+        </div>
+        {% endif %}
+
+        <div class="footer-note">
+            Powered by FastAPI - MongoDB Atlas - Hugging Face Hub
+        </div>
+    </div>
+</body>
+</html>
